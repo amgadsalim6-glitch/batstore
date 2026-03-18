@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 style="text-align:center;">🛒 Cart</h1>
+
+{% for item in items %}
+<div style="text-align:center;">
+<h3>{{ item.name }}</h3>
+<p>{{ item.price }}</p>
+</div>
+{% endfor %}
+
+<h2 style="text-align:center;">Total: {{ total }} EGP</h2>
+
+</body>
+</html>

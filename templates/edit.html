@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <img src="/static/logo.png" class="logo">
+</header>
+
+<div style="text-align:center;">
+<form method="POST">
+<input name="name" value="{{ product.name }}"><br><br>
+<input name="price" value="{{ product.price }}"><br><br>
+<button>Save</button>
+</form>
+</div>
+
+</body>
+</html>

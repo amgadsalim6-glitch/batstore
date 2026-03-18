@@ -1,0 +1,180 @@
+body {
+    background: black;
+    color: white;
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+/* LOGO */
+.logo {
+    width: 80px;
+}
+
+/* 🦇 LOGO GLOW */
+.glow-logo {
+    border-radius: 50%;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px gray,
+        0 0 40px black;
+
+    animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+    from {
+        box-shadow: 0 0 10px white;
+    }
+    to {
+        box-shadow: 0 0 30px white, 0 0 60px gray;
+    }
+}
+
+/* MENU BUTTON */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* SIDE MENU */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100%;
+    background: black;
+    padding-top: 60px;
+    transition: 0.4s;
+    z-index: 999;
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.side-menu a {
+    display: block;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid #222;
+}
+
+.side-menu a:hover {
+    background: #111;
+}
+
+/* 🦇 TITLE */
+.glow-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #aaa,
+        0 0 20px #888,
+        0 0 40px #fff;
+
+    position: relative;
+    overflow: hidden;
+
+    animation: glowPulse 2s infinite alternate;
+}
+
+/* ⚡ لمعة */
+.glow-title::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    100% { left: 100%; }
+}
+
+/* 🔥 توهج */
+@keyframes glowPulse {
+    from {
+        text-shadow: 0 0 5px #fff;
+    }
+    to {
+        text-shadow: 0 0 20px #fff, 0 0 40px gray;
+    }
+}
+
+/* SEARCH */
+.search-box input {
+    padding: 10px;
+    width: 70%;
+    margin: 20px;
+}
+
+/* PRODUCTS */
+.products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.product {
+    background: #111;
+    margin: 10px;
+    padding: 15px;
+    width: 160px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px white;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* 🌧 المطر */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: rgba(255,255,255,0.15);
+    animation: rain 0.3s linear infinite;
+}
+
+@keyframes rain {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+
+/* 📱 موبايل */
+@media (max-width: 600px) {
+    .product {
+        width: 45%;
+    }
+}

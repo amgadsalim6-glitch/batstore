@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<a href="/">⬅ Back</a>
+
+<img src="{{ product.image }}" width="300">
+
+<h1>{{ product.name }}</h1>
+<p>{{ product.price }}</p>
+<p>{{ product.desc }}</p>
+
+<a href="/add_to_cart/{{ product.id }}" class="btn">Buy</a>
+
+<br><br>
+
+{% if prev_id %}
+<a href="/product/{{ prev_id }}">⬅ Prev</a>
+{% endif %}
+
+{% if next_id %}
+<a href="/product/{{ next_id }}">Next ➡</a>
+{% endif %}
+
+</body>
+</html>

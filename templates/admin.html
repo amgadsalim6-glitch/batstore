@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🦇 Sidebar -->
+<div class="sidebar">
+<h2>BAT ADMIN</h2>
+
+<a href="/admin">📦 Products</a>
+<a href="/">🏠 Home</a>
+<a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- 🧠 Main -->
+<div class="main">
+
+<h1>Manage Products</h1>
+
+<form method="POST" enctype="multipart/form-data" class="admin-form">
+<input name="name" placeholder="Product Name" required>
+<input name="price" placeholder="Price" required>
+<textarea name="desc" placeholder="Description"></textarea>
+<input type="file" name="image" required>
+<button>Add Product</button>
+</form>
+
+<hr>
+
+{% for product in products %}
+<div class="admin-product">
+<img src="{{ product.image }}">
+<h3>{{ product.name }}</h3>
+<p>{{ product.price }} EGP</p>
+
+<a href="/delete/{{ product.id }}" class="delete-btn">Delete</a>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

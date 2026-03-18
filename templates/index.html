@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BAT Supplement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- خط احترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🌧 المطر -->
+<div class="rain"></div>
+
+<!-- 🦇 HEADER -->
+<header>
+
+<img src="{{ url_for('static', filename='logo.png') }}" class="logo glow-logo">
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</header>
+
+<!-- 📱 SIDE MENU -->
+<div class="side-menu" id="menu">
+    <a href="/">🏠 Home</a>
+    <a href="#">💪 Whey</a>
+    <a href="#">⚡ Creatine</a>
+    <a href="#">🔥 Mass</a>
+    <a href="#">🛒 Cart</a>
+    <a href="/admin_login">🔐 Admin</a>
+</div>
+
+<!-- 🦇 TITLE -->
+<h1 class="glow-title">BAT 🦇 SUPPLEMENTS</h1>
+
+<!-- 🔍 SEARCH -->
+<div class="search-box">
+    <input placeholder="Search supplements...">
+</div>
+
+<!-- 🛍 PRODUCTS -->
+<div class="products-grid">
+{% for product in products %}
+<div class="product">
+    <img src="{{ product.image }}">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }} EGP</p>
+</div>
+{% endfor %}
+</div>
+
+<!-- ⚡ JS -->
+<script>
+
+// 🌧 المطر
+const rain = document.querySelector('.rain');
+
+for (let i = 0; i < 40; i++) {
+    let drop = document.createElement('div');
+    drop.classList.add('drop');
+
+    drop.style.left = Math.random() * 100 + 'vw';
+    drop.style.animationDuration = (0.4 + Math.random() * 0.3) + 's';
+
+    rain.appendChild(drop);
+}
+
+// 📱 MENU
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
